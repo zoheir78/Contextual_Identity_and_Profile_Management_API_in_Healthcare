@@ -13,15 +13,20 @@ class Patient(models.Model):
 
     encrypted_id = models.TextField()
 
-    def save(self,*args,**kwargs):
+    assigned_doctors = models.ManyToManyField(
+        User,
+        blank=True,
+        related_name="assigned_patients"
+    )
+
+    def save(self, *args, **kwargs):
 
         if self.pk is None:
             self.encrypted_id = cipher.encrypt(
                 b"123456789"
             ).decode()
 
-        super().save(*args,**kwargs)
-
+        super().save(*args, **kwargs)
 
 class AdministrativeProfile(models.Model):
 
