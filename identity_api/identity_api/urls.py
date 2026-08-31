@@ -32,4 +32,3 @@ urlpatterns = [
     )
 
 ]
-print("🚀 ~ path:", path)
