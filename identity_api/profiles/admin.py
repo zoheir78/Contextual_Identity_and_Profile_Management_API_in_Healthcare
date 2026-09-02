@@ -16,4 +16,8 @@ class PatientAdmin(admin.ModelAdmin):
 admin.site.register(AdministrativeProfile)
 admin.site.register(ClinicalProfile)
 admin.site.register(ResearchProfile)
-admin.site.register(AuditLog)
+
+@admin.register(AuditLog)
+class AuditLogAdmin(admin.ModelAdmin):
+    list_display = ('user', 'action', 'created')
+    ordering = ('-created',)

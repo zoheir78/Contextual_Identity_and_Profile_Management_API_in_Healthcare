@@ -1,10 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import User
 from cryptography.fernet import Fernet
+from django.conf import settings
 
-
-key = Fernet.generate_key()
-cipher = Fernet(key)
+cipher = Fernet(settings.FERNET_KEY)
 
 
 class Patient(models.Model):

@@ -1,54 +1,6 @@
-// const API = "http://127.0.0.1:8000/api";
-
-
-// export async function getPatient(context){
-
-//     const response = await fetch(
-//         `${API}/patient/1/${context}/`
-//     );
-
-
-//     if(!response.ok){
-//         throw new Error("Access denied");
-//     }
-
-
-//     return response.json();
-// }
-
-
-////////////////////////////////////
-////////    2         ////////////
-//////////////////////////////////
 
 const API = "http://127.0.0.1:8000/api";
 
-
-// export async function login(username,password){
-
-//     const response = await fetch(
-//         `${API}/token/`,
-//         {
-//             method:"POST",
-//             headers:{
-//                 "Content-Type":"application/json"
-//             },
-//             body:JSON.stringify({
-//                 username,
-//                 password
-//             })
-//         }
-//     );
-
-
-//     const data = await response.json();
-
-//     localStorage.setItem(
-//         "token",
-//         data.access
-//     );
-
-// }
 
 export async function login(username,password){
 
@@ -70,15 +22,11 @@ export async function login(username,password){
             }
         );
 
-
         console.log("Status:", response.status);
-
 
         const data = await response.json();
 
-
         console.log("Token response:", data);
-
 
         if(response.ok){
 
@@ -90,9 +38,7 @@ export async function login(username,password){
             return true;
         }
 
-
         return false;
-
 
     } catch(error){
 
@@ -103,43 +49,13 @@ export async function login(username,password){
 
         return false;
     }
-
 }
-
-
-
-// export async function getPatient(context){
-
-
-//     const token = localStorage.getItem("token");
-
-
-//     const response = await fetch(
-//         `${API}/patient/1/${context}/`,
-//         {
-//             headers:{
-//                 Authorization:
-//                 `Bearer ${token}`
-//             }
-//         }
-//     );
-
-
-//     if(!response.ok){
-//         throw new Error("Access denied");
-//     }
-
-
-//     return response.json();
-
-// }
 
 export async function getPatient(context){
 
     const token = localStorage.getItem("token");
 
     console.log("TOKEN SENT:", token);
-
 
     const response = await fetch(
         `http://127.0.0.1:8000/api/patient/1/${context}/`,
@@ -153,11 +69,9 @@ export async function getPatient(context){
         }
     );
 
-
     if(!response.ok){
         throw new Error("Access denied");
     }
-
 
     return response.json();
 }
