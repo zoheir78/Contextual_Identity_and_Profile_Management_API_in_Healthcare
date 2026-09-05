@@ -1,71 +1,170 @@
-body{
-
-font-family:Arial;
-background:#f4f7fb;
-
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #263238;
 }
 
 
-.app{
-
-width:800px;
-margin:auto;
-
+.app {
+    width: 800px;
+    max-width: 90%;
+    margin: 50px auto;
 }
 
 
-h1{
-
-text-align:center;
-
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1f3c5b;
 }
 
 
-.control{
-
-background:white;
-padding:20px;
-border-radius:10px;
-
+.control {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #d9dee5;
 }
 
 
-select{
-
-padding:10px;
-font-size:16px;
-
+.control h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
 }
 
 
-
-.dashboard{
-
-margin-top:30px;
-
+select {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #cfd6df;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
 }
 
 
-
-.card{
-
-background:white;
-padding:25px;
-border-radius:10px;
-
-box-shadow:0 5px 15px #ccc;
-
+select:focus {
+    outline: none;
+    border-color: #4b6f91;
 }
 
 
+.dashboard {
+    margin-top: 30px;
+}
 
-.error{
 
-background:#ffdddd;
-color:red;
+.dashboard-header {
+    margin-bottom: 15px;
+}
 
-padding:20px;
 
-border-radius:10px;
+.dashboard-header h2 {
+    margin-bottom: 5px;
+    color: #1f3c5b;
+}
+
+
+.dashboard-header p {
+    margin-top: 0;
+    color: #687580;
+}
+
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px #d9dee5;
+}
+
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e9ee;
+}
+
+
+.card-header h3 {
+    margin: 0;
+    color: #1f3c5b;
+}
+
+
+.card-header span {
+    font-size: 13px;
+    color: #687580;
+    background: #eef3f7;
+    padding: 6px 10px;
+    border-radius: 15px;
+}
+
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+
+.profile-row strong {
+    color: #455a64;
+}
+
+
+.profile-row span {
+    color: #263238;
+}
+
+
+.access-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #eef3f7;
+    border-radius: 8px;
+    text-align: center;
+    color: #52636f;
+    font-size: 14px;
+}
+
+
+.error {
+    background: #ffdddd;
+    color: #a30000;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+
+@media (max-width: 600px) {
+
+    .app {
+        width: 90%;
+        margin: 30px auto;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .profile-row {
+        flex-direction: column;
+        gap: 5px;
+    }
 
 }

@@ -1,13 +1,12 @@
-
 const API = "http://127.0.0.1:8000/api";
 
 
-export async function login(username,password){
+export async function login(username, password){
 
-    try {
+    try{
 
         const response = await fetch(
-            "http://127.0.0.1:8000/api/token/",
+            `${API}/token/`,
             {
                 method:"POST",
 
@@ -15,18 +14,16 @@ export async function login(username,password){
                     "Content-Type":"application/json"
                 },
 
-                body: JSON.stringify({
+                body:JSON.stringify({
                     username,
                     password
                 })
             }
         );
 
-        console.log("Status:", response.status);
-
         const data = await response.json();
 
-        console.log("Token response:", data);
+        console.log("Login status:", response.status);
 
         if(response.ok){
 
@@ -38,9 +35,11 @@ export async function login(username,password){
             return true;
         }
 
+        console.log("Login failed:", data);
+
         return false;
 
-    } catch(error){
+    }catch(error){
 
         console.log(
             "LOGIN ERROR:",
@@ -51,19 +50,17 @@ export async function login(username,password){
     }
 }
 
-export async function getPatient(context){
+
+export async function getPatient(patientId, context){
 
     const token = localStorage.getItem("token");
 
-    console.log("TOKEN SENT:", token);
-
     const response = await fetch(
-        `http://127.0.0.1:8000/api/patient/1/${context}/`,
+        `${API}/patient/${patientId}/${context}/`,
         {
             method:"GET",
-
             headers:{
-                "Authorization": `Bearer ${token}`,
+                "Authorization":`Bearer ${token}`,
                 "Content-Type":"application/json"
             }
         }
@@ -71,6 +68,28 @@ export async function getPatient(context){
 
     if(!response.ok){
         throw new Error("Access denied");
+    }
+
+    return response.json();
+}
+
+export async function getPatients(){
+
+    const token = localStorage.getItem("token");
+
+    const response = await fetch(
+        `${API}/patients/`,
+        {
+            method:"GET",
+            headers:{
+                "Authorization":`Bearer ${token}`,
+                "Content-Type":"application/json"
+            }
+        }
+    );
+
+    if(!response.ok){
+        throw new Error("Unable to load patients");
     }
 
     return response.json();

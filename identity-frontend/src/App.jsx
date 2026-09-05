@@ -1,15 +1,34 @@
 
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import Dashboard from "./components/Dashboard";
 import "./styles.css";
 
-import {login} from "./api";
-
+import {login, getPatients} from "./api";
 
 function App(){
 
 
 const [role,setRole]=useState("Secretary");
+const [patientId, setPatientId] = useState(null);
+const [patients, setPatients] = useState([]);
+
+useEffect(() => {
+
+    getPatients()
+        .then(result => {
+
+            setPatients(result);
+
+            if (result.length > 0) {
+                setPatientId(result[0].id);
+            }
+
+        })
+        .catch(error => {
+            console.log("Unable to load patients:", error);
+        });
+
+}, []);
 
 
 const roles = {
@@ -20,11 +39,11 @@ const roles = {
         password:"doctor123%"
     },
 
-    // Doctor:{
-    //     context:"clinical",
-    //     username:"dr.martin",
-    //     password:"doctor123%"
-    // },
+    Doctor:{
+        context:"clinical",
+        username:"dr.martin",
+        password:"doctor123%"
+    },
     Doctor:{
         context:"clinical",
         username:"dr.smith",
@@ -82,13 +101,38 @@ return (
 
             </select>
 
+            <h3>
+                Current patient:
+            </h3>
+
+            <select
+                value={patientId}
+                onChange={e => {
+                    setPatientId(Number(e.target.value));
+                }}
+            >
+
+                {
+                    patients.map(patient => (
+
+                        <option
+                            key={patient.id}
+                            value={patient.id}
+                        >
+                            Patient {patient.id}                            
+                        </option>
+
+                    ))
+                }
+
+            </select>
+
         </div>
 
         <Dashboard
-
-        role={role}
-        context={roles[role].context}
-
+            role={role}
+            context={roles[role].context}
+            patientId={patientId}
         />
 
     </div>

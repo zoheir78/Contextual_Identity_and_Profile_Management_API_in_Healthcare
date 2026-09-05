@@ -61,3 +61,19 @@ class PatientProfileView(APIView):
 
 
         return Response(data)
+
+class PatientListView(APIView):
+
+    def get(self, request):
+
+        patients = Patient.objects.all()
+
+        data = [
+            {
+                "id": patient.id,
+            }
+            for patient in patients
+        ]
+
+        return Response(data)
+        
